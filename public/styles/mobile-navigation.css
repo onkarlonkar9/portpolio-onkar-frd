@@ -1,0 +1,86 @@
+.mobile-menu-toggle {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c0c8c2;
+  border-radius: 6px;
+  background: #fff;
+  color: #134231;
+  cursor: pointer;
+}
+
+.mobile-menu-toggle .material-symbols-outlined {
+  font-size: 22px;
+}
+
+.header-booking-cta {
+  display: none !important;
+}
+
+.mobile-navigation {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 24px 20px;
+  border-bottom: 1px solid #c0c8c2;
+  background: #fbf9f5;
+  box-shadow: 0 12px 24px rgb(27 28 26 / 10%);
+}
+
+.mobile-navigation[hidden] {
+  display: none !important;
+}
+
+.mobile-navigation a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 4px;
+  color: #414944;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.mobile-navigation a:hover,
+.mobile-navigation a[aria-current="page"] {
+  background: #f5f3ef;
+  color: #134231;
+}
+
+.mobile-navigation a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.mobile-navigation .mobile-booking-link {
+  justify-content: center;
+  margin-top: 8px;
+  background: #134231;
+  color: #fff;
+  font-weight: 600;
+}
+
+.mobile-navigation .mobile-booking-link:hover {
+  background: #2d5a47;
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu-toggle,
+  .mobile-navigation {
+    display: none !important;
+  }
+
+  .header-booking-cta {
+    display: flex !important;
+  }
+}

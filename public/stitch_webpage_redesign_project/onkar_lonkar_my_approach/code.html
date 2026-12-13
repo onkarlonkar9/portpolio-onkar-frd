@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Approach — Onkar Lonkar | Friendly Listener</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134231',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D5A47',
+        'on-primary-container': '#9FCFB7',
+        'secondary': '#97472E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBD0',
+        'on-secondary-container': '#772F18',
+        'tertiary': '#5B2E2D',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'background': '#FBF9F5',
+        'on-background': '#1B1C1A',
+        'surface': '#FBF9F5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3EF',
+        'surface-container': '#EFEEEA',
+        'surface-container-high': '#EAE8E4',
+        'on-surface': '#1B1C1A',
+        'surface-variant': '#DCE5DE',
+        'on-surface-variant': '#414944',
+        'outline': '#717974',
+        'outline-variant': '#C0C8C2',
+        'inverse-surface': '#30312E',
+        'inverse-on-surface': '#F2F0ED',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="/styles/mobile-navigation.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md leading-none text-on-surface">Onkar Lonkar</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Friendly Listener</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="/" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-1">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="/about" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-1">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="/services" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-1">
+            <span data-design-text-token="label-lg">Services</span>
+          </a>
+          <a href="/approach" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">
+            <span data-design-text-token="label-lg">My Approach</span>
+          </a>
+          <a href="/booking" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-1">
+            <span data-design-text-token="label-lg">Booking</span>
+          </a>
+          <a href="/contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-1">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </nav>
+
+        <button id="mobile-menu-toggle" type="button" class="mobile-menu-toggle" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open navigation">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+
+        <div class="header-booking-cta flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <a href="/booking" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-2.5 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Book a Conversation</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile Navigation" hidden>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/approach">My Approach</a>
+        <a href="/booking">Booking</a>
+        <a href="/contact">Contact</a>
+        <a href="/safety">Safety</a>
+        <a href="/privacy">Privacy</a>
+        <a class="mobile-booking-link" href="/booking">Book a Conversation</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Approach Hero -->
+      <section class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-section-lg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <div class="md:col-span-6 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">My Approach</span>
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Listen. Understand. Respect.</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              My approach is simple — to listen with care, understand with empathy, and always respect your perspective.
+            </p>
+          </div>
+
+          <div class="md:col-span-6">
+            <figure class="border border-outline-variant rounded-md overflow-hidden bg-surface-container-low">
+              <img src="/images/approach-conversation.jpeg" alt="Two people sharing a thoughtful conversation over tea" class="w-full h-[320px] md:h-[380px] object-cover">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Guiding Principles -->
+      <section class="bg-surface-container-low border-y border-outline-variant py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-section-sm pb-gutter-lg border-b border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Foundation</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Our Guiding Principles</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">These principles guide every conversation.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">headphones</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Active Listening</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">I truly listen, without interrupting.</p>
+            </div>
+
+            <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">favorite</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Empathy Without Judgment</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">You can share freely, without fear of judgment.</p>
+            </div>
+
+            <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">handshake</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Respect for Personal Experiences</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Every story and perspective matters.</p>
+            </div>
+
+            <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">schedule</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Patience and Attention</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">You have my time, always.</p>
+            </div>
+
+            <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">lock</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Privacy with Clear Exceptions</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Your privacy is valued, with transparency.</p>
+            </div>
+
+            <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">diversity_3</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Consent and Healthy Boundaries</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">You&#39;re always in control.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How Conversations Work -->
+      <section class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-section-sm pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Process</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">How Conversations Work</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">A simple, respectful process for meaningful conversations.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-variant text-primary border border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">01</span>
+              </span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[22px]" aria-hidden="true">calendar_today</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Book a Conversation</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Choose a time that works for you.</p>
+          </div>
+
+          <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-variant text-primary border border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">02</span>
+              </span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[22px]" aria-hidden="true">chat_bubble_outline</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Have a Conversation</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Share your thoughts, feelings, or questions.</p>
+          </div>
+
+          <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-variant text-primary border border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">03</span>
+              </span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[22px]" aria-hidden="true">favorite_border</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Feel Supported</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Leave with clarity, calm, and perspective.</p>
+          </div>
+
+          <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-variant text-primary border border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">04</span>
+              </span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[22px]" aria-hidden="true">eco</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Move Forward</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">With renewed confidence and a positive mindset.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expectations & Boundaries -->
+      <section class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin pb-section-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <div class="h-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">What You Can Expect</h2>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">A safe and non-judgmental space</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Genuine attention and understanding</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Support for everyday thoughts and feelings</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">A friendly and respectful conversation</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">warning</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">What This Service Cannot Provide</h2>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">block</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">This is not a substitute for professional mental-health care.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">block</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">I cannot provide medical advice or clinical treatment.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">block</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">I cannot solve all problems or guarantee specific outcomes.</span>
+                </li>
+              </ul>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-md border-t border-outline-variant">
+              For professional help, please reach out to qualified mental-health professionals or trusted support resources. See our <a href="/safety" class="text-primary underline">Safety &amp; Disclaimer</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Commitment CTA Band -->
+      <section class="bg-primary text-on-primary py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row md:items-center justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">My Commitment</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary-container text-pretty">To listen with care, maintain your privacy, and always respect your boundaries.</p>
+          </div>
+          <div class="shrink-0">
+            <a href="/booking" class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-primary px-gutter-xl py-3.5 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface">
+              <span data-design-text-token="label-lg">Book a Conversation</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-surface border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Onkar Lonkar</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Friendly Listener</span>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="/" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Home</a>
+          <a href="/about" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">About</a>
+          <a href="/services" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Services</a>
+          <a href="/approach" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">My Approach</a>
+          <a href="/booking" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Booking</a>
+          <a href="/contact" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Contact</a>
+          <a href="/privacy" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Privacy</a>
+          <a href="/safety" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Safety</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://wa.me/919175983713" target="_blank" rel="noopener noreferrer" aria-label="Chat with Onkar on WhatsApp" title="Chat with Onkar on WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          </a>
+          <a href="/" aria-label="Share website link" class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+<script>
+(() => {
+  const button = document.getElementById("mobile-menu-toggle");
+  const navigation = document.getElementById("mobile-navigation");
+  if (!(button instanceof HTMLButtonElement) || !(navigation instanceof HTMLElement)) return;
+
+  const icon = button.querySelector(".material-symbols-outlined");
+  const setOpen = (open) => {
+    navigation.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    if (icon) icon.textContent = open ? "close" : "menu";
+  };
+
+  navigation.querySelectorAll("a").forEach((link) => {
+    if (new URL(link.href).pathname === window.location.pathname) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+
+  button.addEventListener("click", () => setOpen(navigation.hidden));
+  navigation.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !navigation.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 1024 && !navigation.hidden) setOpen(false);
+  });
+})();
+</script>
+</body></html>

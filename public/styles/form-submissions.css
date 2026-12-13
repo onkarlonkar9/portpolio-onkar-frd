@@ -1,0 +1,38 @@
+.form-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+.form-submission-status {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.form-submission-status [data-form-status-message] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.form-submission-status[data-state="success"] {
+  border-color: #2d6a4f;
+  background: #ecfdf5;
+  color: #14532d;
+}
+
+.form-submission-status[data-state="success"] .form-submission-status-icon {
+  color: #2d6a4f;
+}
+
+.form-submission-status[data-state="error"] {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.form-submission-status[data-state="error"] .form-submission-status-icon {
+  color: #b91c1c;
+}
