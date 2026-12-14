@@ -5,6 +5,45 @@
 **Audit basis:** Repository inspection, live-site HTTP/HTML checks, local production build and route checks.  
 **Search Console access:** Not available in this workspace. No indexing or ranking claims are made.
 
+## Follow-up audit: content and brand authority
+
+**Review date:** 2026-12-14
+**Scope:** Existing public page copy, App Router pages, served static HTML, Insights content, booking/contact forms, and the current live host. The site has not been verified in Search Console.
+
+### Current deployment status
+
+The prior technical SEO changes are present in this repository, but the live Vercel host is still serving an older version. Live fetches during this review returned 404 for `/insights`, `/sitemap.xml`, and `/robots.txt`; an earlier homepage check also found the original JPEG/PNG references. Do not treat the repository sitemap, metadata, or new routes as live until this branch is deployed to the Vercel project serving the domain.
+
+The project is a Next.js App Router application with eight marketing routes rewritten to standalone HTML under `public/stitch_webpage_redesign_project/`. Insights pages are App Router routes. Updating only one implementation would create inconsistent content, so the five requested marketing pages and relevant metadata are kept aligned in both source implementations.
+
+### Content findings before this phase
+
+| Page / area | Finding | Severity | Recommendation |
+| --- | --- | --- | --- |
+| Homepage | The H1 was an emotional tagline without the name or clear service description. Copy did not explain the booking request/confirmation flow, and a status badge implied current availability. | High | Identify Onkar and the non-clinical service in the hero, explain the request flow, and remove the unverified availability signal. |
+| About | The heading was generic and the approach, expectations, boundaries, and privacy status were brief. The copy made broad privacy-practice assurances. | Medium | Explain listening philosophy, visitor choice, non-clinical limits, and the draft status of the Privacy Policy. |
+| Services | Four service cards existed, but descriptions were short and the distinction between friendly conversation and clinical support was not consistent across the cards. | High | Explain who each format may suit, what to expect, exclusions, and how to request a session; do not imply fixed availability, duration, or fees. |
+| Booking | The form is a request and the API response says availability is confirmed separately, but the visible copy called the requested date/time “available.” The page promised confidentiality while the Privacy Policy was incomplete. | High | Describe date/time as preferences, state that the form is not a confirmed booking, explain email handling carefully, and avoid encouraging sensitive details. |
+| Contact | Contact channels are present. The page has an urgent-support note; displayed hours and a reply-time claim had not been independently confirmed. | Medium | Clarify page purpose and link to services/booking; remove unverified hours and reply-time claims. |
+| Insights | Seven article records existed. They covered seven of the ten requested subjects, with overlap between talking/meaningful-conversation topics. | Medium | Preserve the seven existing paths, refine titles and distinct intent, and add three substantive, non-duplicative articles with related-reading links and a service-boundary CTA. |
+| Privacy and terms | The App Router privacy page was marked draft/noindex, while the served static copy made unverified retention and provider-setting claims. There was no Terms route. | High | Align the privacy draft with facts visible in the form code, mark unknown retention/provider settings for owner review, and add a noindex Terms draft. Keep both out of the sitemap until approved. |
+| Location and profiles | No verified Pune service location, professional credentials, external profile URLs, or editorial relationships were found in the repository. | Medium | Defer Pune/local claims and specific editorial link targets; prepare copy only for genuine profiles and mark low-fit channels clearly. |
+| Measurement | No Search Console data or keyword-volume data were available. PageSpeed Insights had previously returned 429. | Unknown | Do not claim rankings, indexing, search volume, or traffic. Establish a baseline after deployment. |
+
+### Proposed keyword map
+
+The page-by-page primary/secondary topics, intent hypotheses, suggested headings, and internal links are in [SEO-KEYWORD-MAP.md](./SEO-KEYWORD-MAP.md). Topics are not search-volume estimates. Pune and India-wide service-location phrases remain deferred until Onkar confirms where the service is offered.
+
+### Implementation plan
+
+1. Improve the five requested page messages and metadata while preserving form IDs, fields, API payload names, and the existing design system.
+2. Keep the public static HTML and App Router versions aligned; retain the existing seven article URLs and add only three distinct article topics.
+3. Add two related article links and a relevant, non-clinical booking CTA to each article.
+4. Create the requested content calendar, outreach templates, monitoring plan, and profile-copy deliverables.
+5. Make the current privacy policy explicit about what the code does and leaves unverified; keep it noindex. Provide a terms draft with owner-review placeholders and noindex it.
+6. Avoid local pages, unverified profiles, fake testimonials, unsupported qualifications, fees, availability, and ranking/volume claims.
+7. Build and validate the production output, routes, metadata, sitemap, robots, internal links, form markup, and mobile layouts; deploy and recheck the live host separately.
+
 ## Initial audit
 
 | Area | Baseline finding | Severity | Action |
@@ -24,15 +63,17 @@
 ## Implementation summary
 
 - Added unique titles, descriptions, canonical URLs, robots directives, Open Graph, and Twitter/X card metadata for public pages.
-- Added `/robots.txt` and `/sitemap.xml`. The sitemap contains 15 canonical URLs: the homepage, six public information/contact/service routes, the insights index, and seven articles. The draft privacy page is intentionally excluded.
+- Added `/robots.txt` and `/sitemap.xml`. The sitemap currently contains 18 canonical URLs: eight public pages and ten articles. Draft Privacy and Terms pages are intentionally excluded.
 - Added a permanent `www` → apex redirect in Next.js. The Vercel domain must continue to be attached to this project for the redirect to run.
 - Kept HTTPS as the canonical scheme. Vercel already redirected the HTTP variants to HTTPS in the baseline check.
 - Added JSON-LD: Person and WebSite on the homepage; WebPage on public routes; four factual Service entities on the services page; Article and BreadcrumbList entities on the new articles.
 - Added a custom 404 page and internal Insights links.
-- Wrote seven original, non-clinical articles. Each has a named author, unique metadata, internal links, a single H1, and visible/schema breadcrumbs. No publication dates, professional qualifications, health outcomes, reviews, or search-volume estimates were invented.
+- Wrote ten original, non-clinical articles. Each has a named author, unique metadata, internal links, a single H1, and visible/schema breadcrumbs. No publication dates, professional qualifications, health outcomes, reviews, or search-volume estimates were invented.
 - Replaced the runtime Tailwind CDN script on the eight served marketing HTML pages with the generated local stylesheet (`public/styles/site.css`, about 25 KB). The build regenerates it.
 - Created WebP versions of five used photographs/illustrations. Their individual file sizes are approximately 90–95% smaller than the source files. Added image dimensions, lazy loading for below-fold images, high fetch priority for lead images, font preconnects, and cache headers for the stylesheet and WebP assets.
 - Added corresponding metadata to the App Router pages so SEO remains present if the rewrite arrangement changes.
+- Updated the five requested served marketing pages and their App Router counterparts; aligned the served privacy draft with the code's actual email-delivery behavior, removed unverified response-time claims, and added a noindex Terms draft linked from the static-page footers.
+- Created the requested keyword map, editorial calendar, outreach templates/opportunity notes, monitoring plan, and consistent profile-copy document. No profiles or accounts were created.
 
 ### Files changed or created
 
@@ -45,6 +86,14 @@
 - **Shared navigation and SEO/content data:** `src/components/portfolio/Footer.tsx`, `src/components/portfolio/ResponsiveHeader.tsx`, `src/lib/seo.ts`, and `src/lib/insights.ts`.
 
 `next-env.d.ts` and `src/components/portfolio/BookingForm.tsx` were already modified before this task and were not changed as part of the SEO work.
+
+### Current content-authority deliverables
+
+- **Strategy documents:** `SEO-KEYWORD-MAP.md`, `CONTENT-SEO-PLAN.md`, `OUTREACH-TEMPLATES.md`, `SEO-MONITORING.md`, `BRAND-PROFILE-COPY.md`, and this report.
+- **Served marketing HTML:** the homepage, About, Services, Booking, Contact, Approach, Safety, and Privacy pages under `public/stitch_webpage_redesign_project/`.
+- **App Router pages and content:** page sources under `src/app/` for the homepage, About, Services, Approach, Booking, Contact, Safety, Privacy, article details, and the new Terms draft; article data in `src/lib/insights.ts`.
+- **Shared components:** `BookingForm.tsx`, `CTASection.tsx`, `ContactForm.tsx`, `Footer.tsx`, `PrivacyNotice.tsx`, and `SectionHeading.tsx` under `src/components/portfolio/`.
+- **Generated stylesheet:** `public/styles/site.css` is regenerated by the existing build script.
 
 ### Keyword mapping
 
@@ -67,23 +116,27 @@ Search volume and difficulty were not available, so these are natural-language t
 | `/insights/importance-of-non-judgmental-conversations` | Non-judgmental conversation; consent and listening |
 | `/insights/active-listening-vs-everyday-conversation` | Active listening compared with everyday conversation |
 | `/insights/how-to-become-a-better-listener` | Becoming a better listener; practical active-listening habits |
+| `/insights/why-people-sometimes-need-someone-to-listen` | Why someone may want a listener rather than advice |
+| `/insights/how-to-start-a-meaningful-conversation` | Respectful ways to begin a thoughtful conversation |
+| `/insights/non-clinical-listening-service` | What to expect from a non-clinical listening service |
 | `/privacy` | No target: remains `noindex` until the policy content is confirmed |
+| `/terms` | No target: remains `noindex` while terms are a draft |
 
 ## Testing and verification
 
-- `npm run build`: **passed**. Next.js generated all seven article routes plus sitemap and robots routes.
+- `npm run build`: **passed** after the final content edits. Next.js generated ten article routes plus sitemap and robots routes.
 - `npx tsc --noEmit`: **passed**.
 - `npm run lint`: **passed with one pre-existing warning** in `postcss.config.mjs` about an anonymous default export.
 - Automated test script: none is defined in `package.json`.
-- Local production checks: all 16 public routes returned HTTP 200; unknown paths returned 404; all 16 routes had a unique title, description, canonical, and one H1.
-- Local link/resource checks: 36 same-origin links and resources resolved successfully.
-- Sitemap/robots: sitemap returned 200 with 15 URLs and excluded `/privacy`; robots returned 200 and points to the sitemap.
-- Structured data: local JSON parsing and graph-type checks passed for Person, WebSite, WebPage, Service, Article, and BreadcrumbList.
-- www redirect: local production preview returned 308 to `https://coreopsinsights.space/` while preserving the requested path.
-- Mobile rendering: checked at a 375 px viewport; no horizontal overflow on the homepage, public routes, insights index, or an article. The locally compiled stylesheet rendered successfully.
-- Image checks: all 11 images referenced by the eight served HTML pages had alt text and intrinsic dimensions.
-- Browser cache headers were verified locally: stylesheet max-age 1 day, WebP assets max-age 7 days, both with stale-while-revalidate.
-- PageSpeed Insights was rate-limited with HTTP 429, so no LCP, INP, CLS, or Lighthouse score is reported. The live Vercel deployment has not been changed by local work; recheck all endpoints after deploying.
+- Local production GET checks: all 20 public page routes returned HTTP 200; an unknown path returned 404. All 20 pages had unique titles and descriptions, a canonical URL, and exactly one H1.
+- Metadata/indexing: the Privacy and Terms drafts return `noindex,follow`; neither is listed in the sitemap.
+- Sitemap/robots: sitemap returned HTTP 200 with 18 canonical URLs; robots returned HTTP 200 and points to that sitemap while disallowing `/api/`.
+- Structured data: JSON-LD parsed for Person, WebSite, WebPage, Service, Article, and BreadcrumbList entities.
+- Mobile rendering: at a 375 px browser viewport, no horizontal overflow was found on the homepage, About, Services, Booking, Contact, Insights index, or an article.
+- Same-origin navigation targets on the 20 public routes resolved to tested routes; an exhaustive fragment-anchor audit was not performed.
+- `npm run lint`: no errors; one warning remains in `postcss.config.mjs` about an anonymous default export. The production build also reports non-blocking warnings for React 18 deprecation in Next.js 16, an outdated Browserslist database, and a parent-directory lockfile.
+- No automated test script is defined. PageSpeed Insights returned HTTP 429 during the earlier technical audit, so no current LCP, INP, CLS, or Lighthouse score is reported.
+- Live Vercel endpoints still return 404 for `/insights`, `/sitemap.xml`, and `/robots.txt`. Local validation does not mean changes are deployed or indexed.
 - The production build completes with non-blocking environment warnings: React 18 is deprecated for Next.js 16, the local Browserslist database is outdated, and Next.js detects a parent-directory lockfile outside this repository. These were not changed as part of the SEO work.
 
 ## Google Search Console steps

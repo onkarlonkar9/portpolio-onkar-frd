@@ -11,6 +11,49 @@ type ArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
 
+const relatedArticleSlugs: Record<string, string[]> = {
+  "what-is-active-listening": [
+    "how-to-become-a-better-listener",
+    "importance-of-non-judgmental-conversations",
+  ],
+  "why-talking-can-help": [
+    "why-people-sometimes-need-someone-to-listen",
+    "what-happens-in-a-friendly-listening-session",
+  ],
+  "what-happens-in-a-friendly-listening-session": [
+    "non-clinical-listening-service",
+    "how-to-find-someone-to-talk-to-online",
+  ],
+  "how-to-find-someone-to-talk-to-online": [
+    "non-clinical-listening-service",
+    "what-happens-in-a-friendly-listening-session",
+  ],
+  "importance-of-non-judgmental-conversations": [
+    "what-is-active-listening",
+    "how-to-become-a-better-listener",
+  ],
+  "active-listening-vs-everyday-conversation": [
+    "what-is-active-listening",
+    "how-to-become-a-better-listener",
+  ],
+  "how-to-become-a-better-listener": [
+    "what-is-active-listening",
+    "importance-of-non-judgmental-conversations",
+  ],
+  "why-people-sometimes-need-someone-to-listen": [
+    "why-talking-can-help",
+    "what-happens-in-a-friendly-listening-session",
+  ],
+  "how-to-start-a-meaningful-conversation": [
+    "how-to-become-a-better-listener",
+    "what-is-active-listening",
+  ],
+  "non-clinical-listening-service": [
+    "what-happens-in-a-friendly-listening-session",
+    "how-to-find-someone-to-talk-to-online",
+  ],
+};
+
 export function generateStaticParams() {
   return insightArticles.map(({ slug }) => ({ slug }));
 }
@@ -36,6 +79,14 @@ export default async function InsightArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = insightArticles.find((item) => item.slug === slug);
   if (!article) notFound();
+  const relatedArticles = (relatedArticleSlugs[article.slug] ?? []).flatMap(
+    (relatedSlug) => {
+      const relatedArticle = insightArticles.find(
+        (item) => item.slug === relatedSlug,
+      );
+      return relatedArticle ? [relatedArticle] : [];
+    },
+  );
 
   const pageUrl = `${SITE_URL}/insights/${article.slug}`;
   const structuredData = {
@@ -147,6 +198,23 @@ export default async function InsightArticlePage({ params }: ArticlePageProps) {
               </section>
             ))}
           </div>
+          <section aria-labelledby="related-reading" className="mt-12 rounded-2xl border border-brand-line bg-white p-6">
+            <h2 id="related-reading" className="font-display text-xl font-extrabold text-brand-navy">
+              Related reading
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {relatedArticles.map((relatedArticle) => (
+                <li key={relatedArticle.slug}>
+                  <Link
+                    href={`/insights/${relatedArticle.slug}`}
+                    className="font-semibold text-brand-blue underline"
+                  >
+                    {relatedArticle.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <aside className="mt-12 rounded-2xl border border-brand-line bg-white p-6">
             <h2 className="font-display text-xl font-extrabold text-brand-navy">
               A note about this service
@@ -164,6 +232,22 @@ export default async function InsightArticlePage({ params }: ArticlePageProps) {
               .
             </p>
           </aside>
+          <section className="mt-8 rounded-2xl bg-brand-pale p-6">
+            <h2 className="font-display text-xl font-extrabold text-brand-navy">
+              Request a one-to-one friendly conversation
+            </h2>
+            <p className="mt-2 leading-7 text-brand-muted">
+              If you are looking for non-clinical conversation about everyday
+              experiences, review the service details and boundaries before
+              sending a request.
+            </p>
+            <Link
+              href="/booking"
+              className="mt-4 inline-block font-semibold text-brand-blue underline"
+            >
+              Read how to request a conversation
+            </Link>
+          </section>
         </article>
       </main>
       <Footer />

@@ -13,7 +13,7 @@ export type InsightArticle = {
 export const insightArticles: InsightArticle[] = [
   {
     slug: "what-is-active-listening",
-    title: "What Is Active Listening and Why Does It Matter?",
+    title: "What Is Active Listening and Why Is It Important?",
     description:
       "Learn what active listening looks like in everyday conversations, with practical ways to give someone your attention without rushing to fix things.",
     introduction:
@@ -49,35 +49,35 @@ export const insightArticles: InsightArticle[] = [
   },
   {
     slug: "why-talking-can-help",
-    title: "Why Having Someone to Talk to Can Be Valuable",
+    title: "Why Meaningful Conversations Matter",
     description:
-      "A grounded look at how everyday conversation can create space to express a thought, feel heard, and consider what matters to you.",
+      "Explore how attention, curiosity, and shared respect can make everyday conversations more meaningful without promising a particular outcome.",
     introduction:
-      "Sometimes a thought becomes easier to understand when you say it out loud to someone who is willing to listen. A conversation cannot solve every situation, but it can offer a pause in which you can put your own words around what is happening.",
+      "A meaningful conversation does not need a dramatic subject or a perfect response. Often it comes from giving each other attention, asking with genuine curiosity, and making room for the other person to finish a thought.",
     sections: [
       {
-        heading: "Making room for your own perspective",
+        heading: "Attention can change the rhythm",
         paragraphs: [
-          "When someone listens without immediately changing the subject or offering a solution, you may have more room to explain what matters to you. You can decide what to share and what to keep private. The listener's role is not to take control of your choices.",
-          "Being heard is not the same as receiving agreement, advice, or a promise that circumstances will change. A respectful conversation leaves room for different views and realistic expectations.",
+          "Phones, interruptions, and the urge to prepare a reply can make a conversation feel hurried. Setting a distraction aside, allowing a pause, or reflecting a point back can show that you are trying to understand. These small habits do not guarantee a particular feeling or result, but they can make the exchange more attentive.",
+          "Meaningful does not always mean serious. Sharing a curiosity, a recent experience, or a small detail can create a genuine exchange when both people have room to participate.",
         ],
       },
       {
-        heading: "Choosing the right kind of support",
+        heading: "Curiosity and respect matter",
         paragraphs: [
-          "A friend, family member, peer group, or qualified professional may be the right person to contact, depending on what you need. Consider whether you want company, practical help, professional guidance, or urgent support. You can say what would be useful before the conversation begins.",
+          "Open questions can invite someone to add context, but they should not feel like an interview. Ask whether the person wants to continue, accept a correction if you misunderstood, and avoid assuming that you know what an experience means to them. A conversation can include different perspectives without turning into a debate.",
         ],
         points: [
-          "Choose someone you feel comfortable contacting.",
-          "Share only the detail you want to share.",
-          "Ask for a specific kind of response, such as listening or practical help.",
-          "Seek professional or emergency support when the situation calls for it.",
+          "Give each person room to speak and respond.",
+          "Ask before offering advice or changing to problem-solving.",
+          "Respect pauses, topic changes, and what someone chooses not to share.",
+          "Let the conversation end naturally rather than forcing a conclusion.",
         ],
       },
       {
-        heading: "A conversation is not a substitute for care",
+        heading: "Choose the right kind of conversation",
         paragraphs: [
-          "A friendly conversation is non-clinical. It is not therapy, counselling, medical treatment, or crisis response. If you are looking for a calm one-to-one conversation about everyday experiences, you can learn what happens in [a friendly listening session](/insights/what-happens-in-a-friendly-listening-session). For urgent concerns, use the appropriate professional or emergency service.",
+          "A conversation with a friend, family member, peer, or qualified professional can serve different needs. If you want a non-clinical one-to-one conversation about everyday experiences, review Onkar's [friendly listening services](/services) and [service boundaries](/safety). A friendly conversation is not therapy, counselling, medical treatment, or crisis support.",
         ],
       },
     ],
@@ -151,7 +151,7 @@ export const insightArticles: InsightArticle[] = [
   },
   {
     slug: "importance-of-non-judgmental-conversations",
-    title: "The Importance of Non-Judgmental Conversations",
+    title: "The Importance of Non-Judgmental Listening",
     description:
       "Explore what a respectful, non-judgmental conversation can mean—and how curiosity, consent, and clear boundaries support better listening.",
     introduction:
@@ -245,6 +245,106 @@ export const insightArticles: InsightArticle[] = [
         paragraphs: [
           "Listening does not mean being available at every moment or handling a situation alone. You can be kind and still explain when you are unable to continue or when professional help may be more appropriate.",
           "For more about Onkar's non-clinical listening style, visit [My Approach](/approach). If you are looking for a listener, review the [service boundaries](/safety) before requesting a session.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "why-people-sometimes-need-someone-to-listen",
+    title: "Why People Sometimes Need Someone to Listen",
+    description:
+      "Understand why someone may want attention, company, or room to speak before advice, and how to ask what kind of response would help.",
+    introduction:
+      "People look for a listener for many different reasons: to share an everyday moment, put a thought into words, or have a conversation without immediately moving to solutions. Wanting to be heard is not a diagnosis, and it does not mean every situation can be handled by conversation alone.",
+    sections: [
+      {
+        heading: "Sometimes listening is the response someone wants",
+        paragraphs: [
+          "When someone begins to share something, it can be tempting to offer a fix or compare it with your own experience. Those responses may be useful at another moment, but first ask what the person wants from the conversation. A simple question such as “Would you like me to listen, help think through options, or do something practical?” lets them guide the exchange.",
+          "A listener can make room for a person to finish a thought, pause, or correct a misunderstanding. This does not promise that a difficulty will change; it is a way to show attention and respect in the conversation itself.",
+        ],
+      },
+      {
+        heading: "Different needs call for different support",
+        paragraphs: [
+          "A friend may offer company, a family member may help with a practical task, and a qualified professional may provide clinical guidance. Ask what kind of help is wanted rather than assuming that a single conversation fits every need.",
+        ],
+        points: [
+          "For company, ask whether the person would like to talk or spend time together.",
+          "For a practical problem, ask what task or next step would be useful.",
+          "For clinical concerns, encourage contact with a qualified professional.",
+          "For immediate danger, contact local emergency services.",
+        ],
+      },
+      {
+        heading: "Know when a friendly listener is not enough",
+        paragraphs: [
+          "Onkar's [friendly listening service](/services) is for non-clinical conversation about everyday experiences. It does not provide therapy, counselling, medical treatment, diagnosis, or emergency response. Review the [service boundaries](/safety) and the [conversation request process](/booking) before deciding whether it fits.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-start-a-meaningful-conversation",
+    title: "How to Start a Meaningful Conversation",
+    description:
+      "Practical ways to begin a thoughtful conversation with context, consent, open questions, and respect for the other person's choice to continue.",
+    introduction:
+      "A meaningful conversation can begin with a small, specific opening rather than a perfect question. The most useful starting point is often attention to the other person's context and an invitation they can comfortably accept or decline.",
+    sections: [
+      {
+        heading: "Start with context and consent",
+        paragraphs: [
+          "Choose a moment when neither person is being rushed, then say why you would like to talk. You might ask, “Would now be a good time to catch up?” or “Would you like to tell me more about that?” If the person is busy or does not want to continue, respect the answer and offer another time only if appropriate.",
+          "A direct invitation is usually more considerate than pressing someone with a personal question in a public or uncomfortable setting. Share only what is needed to explain your interest.",
+        ],
+      },
+      {
+        heading: "Ask open questions and listen to the answer",
+        paragraphs: [
+          "Questions such as “What was that like for you?” can invite detail, but a question should not become an interrogation. Listen to the response, notice whether the person wants to say more, and leave room for silence. Reflecting a few words back can help check understanding: “It sounds like that mattered to you—is that right?”",
+        ],
+        points: [
+          "Use one question at a time.",
+          "Ask before offering advice or a personal comparison.",
+          "Accept a short answer, a change of topic, or a pause.",
+          "Let the other person correct your understanding.",
+        ],
+      },
+      {
+        heading: "Let the conversation end naturally",
+        paragraphs: [
+          "A thoughtful exchange does not need to end with a lesson or solution. You can acknowledge what the person shared, thank them for talking, and check whether they would like to continue another time. For more practical habits, read [how to become a better listener](/insights/how-to-become-a-better-listener) and learn about Onkar's [non-clinical conversation services](/services).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "non-clinical-listening-service",
+    title: "What to Expect From a Non-Clinical Listening Service",
+    description:
+      "Learn what a non-clinical listening service may offer, how to check booking and privacy details, and when professional or urgent support is needed.",
+    introduction:
+      "A non-clinical listening service offers conversation, not healthcare. Before sending a request, check what the provider actually offers, how a time is confirmed, and what the service cannot do. Clear expectations help you choose the right kind of support.",
+    sections: [
+      {
+        heading: "What the service is",
+        paragraphs: [
+          "Friendly listening is a one-to-one conversation in which a person can talk about everyday thoughts and experiences. A listener may pay attention, ask a clarifying question, or reflect what they heard. The person speaking chooses what to share; there is no requirement to arrive with a particular topic or outcome.",
+          "Onkar offers [friendly conversation and active listening formats](/services). The booking form lets you suggest a voice or text format and preferred date and time. A request is not a confirmed session; wait for confirmation and check any practical details before agreeing.",
+        ],
+      },
+      {
+        heading: "What it does not provide",
+        paragraphs: [
+          "A non-clinical listener does not diagnose, treat, counsel, prescribe, or provide crisis intervention. Friendly conversation is not a substitute for a doctor, therapist, counsellor, or other qualified professional. If you need clinical advice, contact an appropriately qualified provider.",
+        ],
+      },
+      {
+        heading: "Check privacy, practical details, and fit",
+        paragraphs: [
+          "Before sharing personal information, read the provider's privacy policy and ask how form details are handled if anything is unclear. Confirm the format, timing, duration, any fee, and cancellation expectations directly; do not assume these from a booking form. Share only what you are comfortable sharing.",
+          "Review Onkar's [service boundaries](/safety). If the service sounds appropriate for everyday conversation, you can [send a request](/booking); if you have a question first, use the [contact page](/contact). For urgent danger, use local emergency support instead.",
         ],
       },
     ],
