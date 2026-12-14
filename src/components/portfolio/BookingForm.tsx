@@ -4,11 +4,11 @@ import { z } from "zod";
 import { LoaderCircle } from "lucide-react";
 import { PrivacyNotice } from "./PrivacyNotice";
 import { SafetyNotice } from "./SafetyNotice";
-const schema=z.object({name:z.string().trim().min(2,"Please enter at least 2 characters."),email:z.string().trim().email("Enter a valid email address."),kind:z.string().min(1,"Choose a conversation type."),date:z.string().min(1,"Choose a preferred date."),time:z.string().min(1,"Choose a preferred time."),format:z.enum(["Text","Voice"]),message:z.string().max(1000,"Keep your message under 1,000 characters."),consent:z.literal(true,{errorMap:() => ({message:"Please confirm the consent statement."})})});
+const schema=z.object({name:z.string().trim().min(2,"Please enter at least 2 characters."),email:z.string().trim().email("Enter a valid email address."),kind:z.string().min(1,"Choose a conversation type."),date:z.string().min(1,"Choose a preferred date."),time:z.string().min(1,"Choose a preferred time."),format:z.enum(["Text","Voice"]),message:z.string().max(1000,"Keep your message under 1,000 characters."),consent:z.boolean().refine(value=>value,"Please confirm the consent statement.")});
 type Values=z.infer<typeof schema>;
 type Props={onSubmit?:(values:Values)=>Promise<void>;};
 export function BookingForm({onSubmit}:Props) {
- const [values,setValues]=useState<Values>({name:"",email:"",kind:"",date:"",time:"",format:"Text",message:"",consent:false as unknown as true});
+ const [values,setValues]=useState<Values>({name:"",email:"",kind:"",date:"",time:"",format:"Text",message:"",consent:false});
  const [errors,setErrors]=useState<Record<string,string>>({}); const [status,setStatus]=useState<"idle"|"loading"|"success"|"error">("idle");
  const change=(key:keyof Values,value:string|boolean)=>setValues(v=>({...v,[key]:value} as Values));
  async function submit(e:React.FormEvent){e.preventDefault();const parsed=schema.safeParse(values);if(!parsed.success){const next:Record<string,string>={};parsed.error.issues.forEach(i=>{const k=String(i.path[0]);if(!next[k])next[k]=i.message;});setErrors(next);return;}setErrors({});if(!onSubmit){setStatus("error");return;}setStatus("loading");try{await onSubmit(parsed.data);setStatus("success");}catch{setStatus("error");}}

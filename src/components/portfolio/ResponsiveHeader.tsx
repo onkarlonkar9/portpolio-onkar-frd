@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MobileNavigation } from "./MobileNavigation";
 import { PrimaryButton } from "./PrimaryButton";
-const links = [{href:"/about",label:"About"},{href:"/services",label:"Services"},{href:"/approach",label:"My Approach"},{href:"/contact",label:"Contact"}];
+const links = [{href:"/about",label:"About"},{href:"/services",label:"Services"},{href:"/approach",label:"My Approach"},{href:"/insights",label:"Insights"},{href:"/contact",label:"Contact"}];
 export function ResponsiveHeader() {
   return <header className="sticky top-0 z-40 border-b border-brand-line bg-brand-cream/95 backdrop-blur">
     <div className="mx-auto flex h-[72px] max-w-[1160px] items-center justify-between px-5">

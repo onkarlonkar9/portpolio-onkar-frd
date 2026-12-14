@@ -3,7 +3,7 @@
 A reusable Next.js + TypeScript + Tailwind component library for the Onkar Lonkar Friendly Listener portfolio.
 
 ## Stack
-- Next.js 14 App Router, React 18, TypeScript strict mode
+- Next.js 16 App Router, React 18, TypeScript strict mode
 - Tailwind CSS 3
 - Radix UI Dialog primitive for accessible confirmation dialog
 - Lucide React icons
@@ -16,6 +16,25 @@ npm install
 npm run dev
 ```
 Open `http://localhost:3000`.
+
+The public marketing routes are currently served from the HTML files under
+`public/stitch_webpage_redesign_project/` through the rewrites in
+`next.config.mjs`. Keep their page metadata and content in sync with the
+corresponding App Router pages in `src/app/`. The public `/insights` routes use
+the App Router directly.
+
+## Search visibility and page performance
+The site provides `/robots.txt` and `/sitemap.xml` from the App Router.
+Canonical host redirects, page-specific metadata, and the original articles
+are maintained in the project source. The draft privacy page intentionally
+remains `noindex` and is not included in the sitemap until its policy details
+are verified and approved.
+
+Static marketing pages use the generated local stylesheet
+`public/styles/site.css` rather than the runtime Tailwind CDN. Run
+`npm run build:styles` after changing their Tailwind classes; production builds
+run that command automatically. The local stylesheet and optimized WebP images
+have explicit browser cache lifetimes configured in `next.config.mjs`.
 
 ## Components
 All shared components live in `src/components/portfolio/`:
