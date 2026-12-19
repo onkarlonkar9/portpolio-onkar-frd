@@ -60,12 +60,12 @@ const config: Config = {
         "page-margin": "32px",
       },
       fontFamily: {
-        sans: ["var(--font-inter)"],
-        display: ['"Instrument Serif"', "sans-serif"],
-        headline: ['"Instrument Serif"', "sans-serif"],
-        title: ['"Instrument Sans"', "sans-serif"],
-        body: ['"Instrument Sans"', "sans-serif"],
-        label: ['"Instrument Sans"', "sans-serif"],
+        sans: ["var(--font-instrument-sans)", "sans-serif"],
+        display: ["var(--font-instrument-serif)", "serif"],
+        headline: ["var(--font-instrument-serif)", "serif"],
+        title: ["var(--font-instrument-sans)", "sans-serif"],
+        body: ["var(--font-instrument-sans)", "sans-serif"],
+        label: ["var(--font-instrument-sans)", "sans-serif"],
       },
       fontSize: {
         "display-lg": ["64px", { lineHeight: "68px", letterSpacing: "-0.5px", fontWeight: "400" }],

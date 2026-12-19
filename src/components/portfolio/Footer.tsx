@@ -1,5 +1,70 @@
 import Link from "next/link";
-const links=[["About","/about"],["Services","/services"],["My Approach","/approach"],["Insights","/insights"],["Privacy Policy (Draft)","/privacy"],["Terms (Draft)","/terms"],["Safety & Disclaimer","/safety"],["Contact","/contact"]];
+import { Link2, MessageCircle } from "lucide-react";
+
+const links = [
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Services", "/services"],
+  ["My Approach", "/approach"],
+  ["Booking", "/booking"],
+  ["Contact", "/contact"],
+  ["Insights", "/insights"],
+  ["Privacy", "/privacy"],
+  ["Terms", "/terms"],
+  ["Safety", "/safety"],
+] as const;
+
 export function Footer() {
- return <footer className="mt-20 bg-[#10243A] text-[#D5DFEB]"><div className="mx-auto grid max-w-[1160px] gap-8 px-5 py-10 sm:grid-cols-[1fr_auto]"><div><p className="font-display text-lg font-extrabold text-white">Onkar Lonkar</p><p className="mt-1 text-xs uppercase tracking-[.16em] text-[#A9BDCE]">Friendly Listener</p><p className="mt-4 max-w-sm text-sm leading-6 text-[#C1CED9]">Friendly conversations and non-clinical listening, with clear boundaries and respect.</p></div><nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:grid-cols-3">{links.map(([label,href])=><Link key={href} href={href} className="hover:text-white hover:underline">{label}</Link>)}</nav></div><div className="border-t border-white/10"><div className="mx-auto max-w-[1160px] px-5 py-4 text-xs text-[#A9BDCE]">© {new Date().getFullYear()} Onkar Lonkar. All rights reserved. Friendly listening is not a substitute for professional mental-health care.</div></div></footer>;
+  return (
+    <footer className="border-t border-outline-variant bg-surface py-gutter-xl">
+      <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-gutter-lg px-gutter-lg md:flex-row md:items-center md:px-page-margin">
+        <div className="flex items-center gap-gutter-sm">
+          <span className="font-headline text-headline-md text-on-surface">
+            Onkar Lonkar
+          </span>
+          <span className="text-outline-variant" aria-hidden="true">
+            |
+          </span>
+          <span className="font-body text-body-sm text-on-surface-variant">
+            Friendly Listener
+          </span>
+        </div>
+
+        <nav
+          aria-label="Footer Navigation"
+          className="flex flex-wrap items-center gap-gutter-lg"
+        >
+          {links.map(([label, href]) => (
+            <Link
+              key={href}
+              href={href}
+              className="font-body text-body-sm text-on-surface-variant transition-colors duration-state-change hover:text-primary"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-gutter-sm">
+          <a
+            href="https://wa.me/919175983713"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Onkar on WhatsApp"
+            title="Chat with Onkar on WhatsApp"
+            className="inline-flex size-9 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary"
+          >
+            <MessageCircle aria-hidden="true" size={18} />
+          </a>
+          <Link
+            href="/"
+            aria-label="Visit the homepage"
+            className="inline-flex size-9 items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary"
+          >
+            <Link2 aria-hidden="true" size={18} />
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
 }

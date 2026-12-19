@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { PageHero } from "@/components/portfolio/DesignComponents";
 import { Footer } from "@/components/portfolio/Footer";
 import { JsonLd } from "@/components/portfolio/JsonLd";
 import { ResponsiveHeader } from "@/components/portfolio/ResponsiveHeader";
@@ -18,52 +20,46 @@ export default function InsightsPage() {
   return (
     <>
       <ResponsiveHeader />
-      <main className="mx-auto max-w-[1080px] px-5 py-14">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-brand-muted">
-          <ol className="flex items-center gap-2">
-            <li><Link href="/" className="underline">Home</Link></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page">Insights</li>
-          </ol>
-        </nav>
-        <header className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-brand-blue">
-            Notes on listening
-          </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl">
-            Listening &amp; conversation insights
-          </h1>
-          <p className="mt-5 text-lg leading-8 text-brand-muted">
-            Clear, practical reading about active listening and everyday
-            conversations. These articles are educational and do not replace
-            mental-health care.
-          </p>
-        </header>
-        <section aria-label="Articles" className="mt-10 grid gap-5 md:grid-cols-2">
-          {insightArticles.map((article) => (
-            <article
-              key={article.slug}
-              className="rounded-2xl border border-brand-line bg-white p-6 shadow-soft"
-            >
-              <h2 className="font-display text-2xl font-extrabold text-brand-navy">
+      <main className="flex-1">
+        <PageHero
+          eyebrow="Notes on listening"
+          title="Listening & conversation insights"
+          description="Clear, practical reading about active listening and everyday conversations. These articles are educational and do not replace mental-health care."
+        />
+
+        <section
+          aria-label="Articles"
+          className="mx-auto max-w-[1200px] px-gutter-lg pb-section-lg md:px-page-margin"
+        >
+          <div className="grid gap-gutter-lg md:grid-cols-2">
+            {insightArticles.map((article) => (
+              <article
+                key={article.slug}
+                className="flex h-full flex-col justify-between gap-gutter-lg rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-xl"
+              >
+                <div>
+                  <h2 className="font-headline text-headline-md text-on-surface">
+                    <Link
+                      href={`/insights/${article.slug}`}
+                      className="hover:text-primary hover:underline"
+                    >
+                      {article.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-gutter-md font-body text-body-md text-on-surface-variant">
+                    {article.description}
+                  </p>
+                </div>
                 <Link
                   href={`/insights/${article.slug}`}
-                  className="hover:text-brand-blue hover:underline"
+                  className="inline-flex items-center gap-gutter-xs self-start font-label text-label-lg text-primary hover:underline"
                 >
-                  {article.title}
+                  Read article
+                  <ArrowRight aria-hidden="true" size={16} />
                 </Link>
-              </h2>
-              <p className="mt-3 leading-7 text-brand-muted">
-                {article.description}
-              </p>
-              <Link
-                href={`/insights/${article.slug}`}
-                className="mt-4 inline-block font-semibold text-brand-blue underline"
-              >
-                Read article
-              </Link>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </section>
       </main>
       <Footer />

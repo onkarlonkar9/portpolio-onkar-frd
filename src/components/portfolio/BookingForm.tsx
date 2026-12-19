@@ -1,31 +1,276 @@
 "use client";
+
 import { useState } from "react";
 import { z } from "zod";
 import { LoaderCircle } from "lucide-react";
+import { submitForm, type BookingSubmission } from "@/lib/forms";
 import { PrivacyNotice } from "./PrivacyNotice";
 import { SafetyNotice } from "./SafetyNotice";
-const schema=z.object({name:z.string().trim().min(2,"Please enter at least 2 characters."),email:z.string().trim().email("Enter a valid email address."),kind:z.string().min(1,"Choose a conversation type."),date:z.string().min(1,"Choose a preferred date."),time:z.string().min(1,"Choose a preferred time."),format:z.enum(["Text","Voice"]),message:z.string().max(1000,"Keep your message under 1,000 characters."),consent:z.boolean().refine(value=>value,"Please confirm the consent statement.")});
-type Values=z.infer<typeof schema>;
-type Props={onSubmit?:(values:Values)=>Promise<void>;};
-export function BookingForm({onSubmit}:Props) {
- const [values,setValues]=useState<Values>({name:"",email:"",kind:"",date:"",time:"",format:"Text",message:"",consent:false});
- const [errors,setErrors]=useState<Record<string,string>>({}); const [status,setStatus]=useState<"idle"|"loading"|"success"|"error">("idle");
- const change=(key:keyof Values,value:string|boolean)=>setValues(v=>({...v,[key]:value} as Values));
- async function submit(e:React.FormEvent){e.preventDefault();const parsed=schema.safeParse(values);if(!parsed.success){const next:Record<string,string>={};parsed.error.issues.forEach(i=>{const k=String(i.path[0]);if(!next[k])next[k]=i.message;});setErrors(next);return;}setErrors({});if(!onSubmit){setStatus("error");return;}setStatus("loading");try{await onSubmit(parsed.data);setStatus("success");}catch{setStatus("error");}}
- const field="mt-1 w-full rounded-[10px] border border-brand-line bg-white px-3 py-3 text-sm text-brand-ink placeholder:text-brand-muted focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20";
- const error=(k:string)=><p className="mt-1 text-xs font-medium text-red-700" role="alert">{errors[k]}</p>;
- if(status==="success")return <div role="status" className="rounded-2xl border border-brand-line bg-white p-7 text-center"><div className="mx-auto grid size-12 place-items-center rounded-full bg-[#EDF6F1] text-[#2F7657]">✓</div><h3 className="mt-4 font-display text-xl font-extrabold text-brand-navy">Request received</h3><p className="mt-2 text-sm text-brand-muted">Your connected booking handler reported success. A booking is confirmed only if your backend explicitly confirms it.</p></div>;
- return <form onSubmit={submit} noValidate className="space-y-5">
-  <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold text-brand-navy">Preferred name<input className={field} autoComplete="name" value={values.name} onChange={e=>change("name",e.target.value)} aria-invalid={!!errors.name} aria-describedby={errors.name?"name-error":undefined} placeholder="Your name"/>{errors.name&&error("name")}</label>
-  <label className="text-sm font-semibold text-brand-navy">Email address<input className={field} type="email" autoComplete="email" value={values.email} onChange={e=>change("email",e.target.value)} placeholder="you@example.com" aria-invalid={!!errors.email}/>{error("email")}</label></div>
-  <label className="block text-sm font-semibold text-brand-navy">Conversation type<select className={field} value={values.kind} onChange={e=>change("kind",e.target.value)}><option value="">Select an option</option><option>Friendly conversation</option><option>Active listening</option><option>Everyday support</option><option>Meaningful connection</option></select>{error("kind")}</label>
-  <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-semibold text-brand-navy">Preferred date<input className={field} type="date" min={new Date().toISOString().slice(0,10)} value={values.date} onChange={e=>change("date",e.target.value)}/>{error("date")}</label><label className="text-sm font-semibold text-brand-navy">Preferred time<input className={field} type="time" value={values.time} onChange={e=>change("time",e.target.value)}/>{error("time")}</label></div>
-  <fieldset><legend className="text-sm font-semibold text-brand-navy">Conversation format</legend><div className="mt-2 flex gap-5 text-sm"><label className="flex items-center gap-2"><input type="radio" name="format" checked={values.format==="Text"} onChange={()=>change("format","Text")}/>Text</label><label className="flex items-center gap-2"><input type="radio" name="format" checked={values.format==="Voice"} onChange={()=>change("format","Voice")}/>Voice</label></div></fieldset>
-  <label className="block text-sm font-semibold text-brand-navy">Optional scheduling note<textarea className={field} rows={4} maxLength={1000} value={values.message} onChange={e=>change("message",e.target.value)} placeholder="Add only details needed to coordinate your request. Do not include sensitive information."/></label>
-  <label className="flex items-start gap-3 text-sm leading-6 text-brand-muted"><input className="mt-1 size-4 shrink-0 accent-[#142B45]" type="checkbox" checked={!!values.consent} onChange={e=>change("consent",e.target.checked)}/><span>I consent to these contact and scheduling details being sent by email when delivery is configured. I understand this service is non-clinical, not therapy or emergency support.</span></label>{error("consent")}
-  <PrivacyNotice/><SafetyNotice compact/>
-  {status==="error"&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{onSubmit?"Something went wrong. Please try again.":"Booking is not connected yet. Please connect a secure backend before accepting requests."}</p>}
-  <button type="submit" disabled={status==="loading"} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-navy px-5 font-semibold text-white hover:bg-[#203e60] disabled:opacity-60">{status==="loading"&&<LoaderCircle className="animate-spin" size={17}/>}{status==="loading"?"Submitting…":"Request a Conversation"}</button>
-  <p className="text-xs leading-5 text-brand-muted">Submitting a request does not guarantee availability or confirm a booking. Availability must be confirmed separately.</p>
- </form>;
+
+const schema = z.object({
+  name: z.string().trim().min(2, "Please enter at least 2 characters."),
+  email: z.string().trim().email("Enter a valid email address."),
+  kind: z.enum(["friendly", "active", "support", "connection"]),
+  date: z.string().min(1, "Choose a preferred date."),
+  time: z.enum(["10:00", "14:00", "18:00", "20:30"]),
+  format: z.enum(["text", "voice"]),
+  message: z
+    .string()
+    .max(2000, "Keep your message under 2,000 characters."),
+  consent: z.boolean().refine((value) => value, "Please confirm consent."),
+});
+
+type Values = z.infer<typeof schema>;
+type Props = {
+  onSubmit?: (values: BookingSubmission) => Promise<void>;
+};
+
+const field =
+  "mt-1 w-full rounded-md border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary";
+
+export function BookingForm({ onSubmit }: Props = {}) {
+  const [values, setValues] = useState<Values>({
+    name: "",
+    email: "",
+    kind: "friendly",
+    date: "",
+    time: "10:00",
+    format: "text",
+    message: "",
+    consent: false,
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  function change<K extends keyof Values>(key: K, value: Values[K]) {
+    setValues((current) => ({ ...current, [key]: value }));
+  }
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    const parsed = schema.safeParse(values);
+
+    if (!parsed.success) {
+      const nextErrors: Record<string, string> = {};
+      parsed.error.issues.forEach((issue) => {
+        const key = String(issue.path[0]);
+        if (!nextErrors[key]) nextErrors[key] = issue.message;
+      });
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+    setErrorMessage("");
+    setStatus("loading");
+
+    try {
+      const payload: BookingSubmission = {
+        type: "booking",
+        preferredName: parsed.data.name,
+        email: parsed.data.email,
+        conversationType: parsed.data.kind,
+        preferredDate: parsed.data.date,
+        preferredTime: parsed.data.time,
+        modePreference: parsed.data.format,
+        message: parsed.data.message,
+        consent: true,
+      };
+      if (onSubmit) {
+        await onSubmit(payload);
+      } else {
+        await submitForm(payload);
+      }
+      setStatus("success");
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit. Please try again.",
+      );
+      setStatus("error");
+    }
+  }
+
+  const error = (key: string) =>
+    errors[key] ? (
+      <p className="mt-1 text-xs font-medium text-red-700" role="alert">
+        {errors[key]}
+      </p>
+    ) : null;
+
+  if (status === "success") {
+    return (
+      <div
+        role="status"
+        className="rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-xl text-center"
+      >
+        <div className="mx-auto grid size-12 place-items-center rounded-full bg-surface-variant text-primary">
+          ✓
+        </div>
+        <h3 className="mt-4 font-headline text-headline-md text-on-surface">
+          Request received
+        </h3>
+        <p className="mt-2 font-body text-body-sm text-on-surface-variant">
+          Your request has been sent. Onkar will follow up to confirm availability.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} noValidate className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="font-label text-label-lg text-on-surface">
+          Preferred name
+          <input
+            className={field}
+            autoComplete="name"
+            value={values.name}
+            onChange={(event) => change("name", event.target.value)}
+            placeholder="Your name"
+          />
+          {error("name")}
+        </label>
+        <label className="font-label text-label-lg text-on-surface">
+          Email address
+          <input
+            className={field}
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={(event) => change("email", event.target.value)}
+            placeholder="you@example.com"
+          />
+          {error("email")}
+        </label>
+      </div>
+
+      <label className="block font-label text-label-lg text-on-surface">
+        Conversation type
+        <select
+          className={field}
+          value={values.kind}
+          onChange={(event) =>
+            change("kind", event.target.value as Values["kind"])
+          }
+        >
+          <option value="friendly">Friendly conversation</option>
+          <option value="active">Active listening</option>
+          <option value="support">Everyday support</option>
+          <option value="connection">Meaningful connection</option>
+        </select>
+        {error("kind")}
+      </label>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="font-label text-label-lg text-on-surface">
+          Preferred date
+          <input
+            className={field}
+            type="date"
+            min={new Date().toISOString().slice(0, 10)}
+            value={values.date}
+            onChange={(event) => change("date", event.target.value)}
+          />
+          {error("date")}
+        </label>
+        <label className="font-label text-label-lg text-on-surface">
+          Preferred time
+          <select
+            className={field}
+            value={values.time}
+            onChange={(event) =>
+              change("time", event.target.value as Values["time"])
+            }
+          >
+            <option value="10:00">10:00 AM IST</option>
+            <option value="14:00">2:00 PM IST</option>
+            <option value="18:00">6:00 PM IST</option>
+            <option value="20:30">8:30 PM IST</option>
+          </select>
+          {error("time")}
+        </label>
+      </div>
+
+      <fieldset>
+        <legend className="font-label text-label-lg text-on-surface">
+          Conversation format
+        </legend>
+        <div className="mt-2 flex gap-5 text-sm">
+          <label className="flex items-center gap-2">
+            <input
+              type="radio"
+              name="format"
+              checked={values.format === "text"}
+              onChange={() => change("format", "text")}
+            />
+            Text
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="radio"
+              name="format"
+              checked={values.format === "voice"}
+              onChange={() => change("format", "voice")}
+            />
+            Voice
+          </label>
+        </div>
+      </fieldset>
+
+      <label className="block font-label text-label-lg text-on-surface">
+        Optional scheduling note
+        <textarea
+          className={field}
+          rows={4}
+          maxLength={2000}
+          value={values.message}
+          onChange={(event) => change("message", event.target.value)}
+          placeholder="Add only details needed to coordinate your request. Do not include sensitive information."
+        />
+        {error("message")}
+      </label>
+
+      <label className="flex items-start gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+        <input
+          className="mt-1 size-4 shrink-0 accent-primary"
+          type="checkbox"
+          checked={values.consent}
+          onChange={(event) => change("consent", event.target.checked)}
+        />
+        <span>
+          I consent to these contact and scheduling details being sent by email
+          when delivery is configured. I understand this service is non-clinical,
+          not therapy or emergency support.
+        </span>
+      </label>
+      {error("consent")}
+
+      <PrivacyNotice />
+      <SafetyNotice compact />
+      {status === "error" && (
+        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">
+          {errorMessage}
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={status === "loading"}
+        className="inline-flex min-h-12 w-full items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-lg py-3.5 font-label text-label-lg text-on-primary hover:bg-primary-container disabled:opacity-60"
+      >
+        {status === "loading" && (
+          <LoaderCircle className="animate-spin" size={17} />
+        )}
+        {status === "loading" ? "Submitting…" : "Request a Conversation"}
+      </button>
+      <p className="font-body text-body-sm text-on-surface-variant">
+        Submitting a request does not guarantee availability or confirm a booking.
+        Availability must be confirmed separately.
+      </p>
+    </form>
+  );
 }

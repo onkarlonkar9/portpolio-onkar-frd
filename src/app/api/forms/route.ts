@@ -34,6 +34,43 @@ const submissionSchema = z.discriminatedUnion("type", [
   bookingSubmission,
 ]);
 
+const rateLimitWindowMs = 10 * 60 * 1000;
+const rateLimitMaxRequests = 5;
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
+function getClientId(request: Request) {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  return (
+    forwardedFor?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    request.headers.get("cf-connecting-ip") ||
+    "unknown"
+  );
+}
+
+function isRateLimited(request: Request) {
+  const now = Date.now();
+  const clientId = getClientId(request);
+  const entry = rateLimitStore.get(clientId);
+
+  for (const [key, value] of rateLimitStore) {
+    if (value.resetAt <= now) rateLimitStore.delete(key);
+  }
+
+  if (!entry || entry.resetAt <= now) {
+    rateLimitStore.set(clientId, {
+      count: 1,
+      resetAt: now + rateLimitWindowMs,
+    });
+    return false;
+  }
+
+  if (entry.count >= rateLimitMaxRequests) return true;
+
+  entry.count += 1;
+  return false;
+}
+
 const contactTopics = {
   general: "General question",
   scheduling: "Scheduling and availability",
@@ -62,6 +99,18 @@ export async function POST(request: Request) {
     } catch {
       return Response.json({ error: "Request origin was not accepted." }, { status: 403 });
     }
+  }
+
+  if (isRateLimited(request)) {
+    return Response.json(
+      { error: "Too many submissions. Please try again later." },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(Math.ceil(rateLimitWindowMs / 1000)),
+        },
+      },
+    );
   }
 
   let body: unknown;

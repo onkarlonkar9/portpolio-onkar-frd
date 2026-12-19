@@ -1,9 +1,17 @@
-import { MessageCircle, Headphones, HeartHandshake, Users } from "lucide-react";
-import { ResponsiveHeader } from "@/components/portfolio/ResponsiveHeader";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Headphones,
+  Heart,
+  MessageCircle,
+  Users,
+} from "lucide-react";
+import {
+  DesignCTA,
+  PageHero,
+} from "@/components/portfolio/DesignComponents";
 import { Footer } from "@/components/portfolio/Footer";
-import { SectionHeading } from "@/components/portfolio/SectionHeading";
-import { ServiceCard } from "@/components/portfolio/ServiceCard";
-import { SafetyNotice } from "@/components/portfolio/SafetyNotice";
+import { ResponsiveHeader } from "@/components/portfolio/ResponsiveHeader";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -11,41 +19,146 @@ export const metadata = createPageMetadata({
   description:
     "Explore one-to-one friendly conversations, active listening, and everyday conversation support from Onkar Lonkar. Details are confirmed before a session.",
   path: "/services",
+  image: "/images/services-active-listening.webp",
 });
+
+const services = [
+  {
+    title: "Friendly Conversations",
+    description: "For people who want someone to talk to.",
+    maySuit: "Anyone who feels like chatting.",
+    expectation: "Warm, relaxed conversations.",
+    notIncluded: "Advice or solutions.",
+    icon: MessageCircle,
+    iconClass: "text-primary",
+  },
+  {
+    title: "Active Listening",
+    description: "A patient, attentive conversation without judgment.",
+    maySuit: "Anyone who wants to be heard.",
+    expectation: "Your thoughts held with care.",
+    notIncluded: "Therapy or clinical support.",
+    icon: Headphones,
+    iconClass: "text-secondary",
+  },
+  {
+    title: "Everyday Emotional Support",
+    description:
+      "A supportive, non-clinical conversation about everyday challenges.",
+    maySuit: "Anyone facing stress, worry, or change.",
+    expectation: "A kind and empathetic space.",
+    notIncluded: "Professional mental-health care.",
+    icon: Heart,
+    iconClass: "text-primary",
+  },
+  {
+    title: "Meaningful Human Connection",
+    description: "Encouraging positive conversations and social connection.",
+    maySuit: "Anyone looking to connect and belong.",
+    expectation: "Positive and uplifting talks.",
+    notIncluded: "Dating or romantic services.",
+    icon: Users,
+    iconClass: "text-secondary",
+  },
+] as const;
 
 export default function ServicesPage() {
   return (
     <>
       <ResponsiveHeader />
-      <main className="mx-auto max-w-[1160px] px-5 py-14">
-        <SectionHeading
-          as="h1"
-          eyebrow="Ways to connect"
-          title="Friendly listening and one-to-one conversations"
-          description="These are non-clinical conversation formats for everyday thoughts and experiences. The booking form lets you suggest voice or text and a preferred time; Onkar confirms the details before any session."
+      <main className="flex-1">
+        <PageHero
+          eyebrow="Our Services"
+          title="A space for honest conversations."
+          description="Thoughtful, non-judgmental support for everyday life. Choose the service that feels right for you."
+          imageSrc="/images/services-active-listening.webp"
+          imageAlt="Calm editorial illustration of someone listening peacefully by a sunlit window"
+          imageWidth={1200}
+          imageHeight={896}
+          imageClass="h-[320px] md:h-[380px]"
+          preload
         />
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <ServiceCard title="Friendly Conversations" description="A relaxed, one-to-one online conversation for someone who would value company and a thoughtful listener. You choose the topic and what you want to share. It is not therapy or crisis support." icon={MessageCircle} href="/booking" />
-          <ServiceCard title="Active Listening" description="A patient conversation focused on understanding what you mean, with room for pauses and clarifying questions. It does not include diagnosis, treatment, or guaranteed advice." icon={Headphones} href="/booking" />
-          <ServiceCard title="Everyday Conversation Support" description="A non-clinical space to talk through ordinary thoughts, changes, or challenges. It may suit someone who wants a respectful conversation, not professional mental-health care." icon={HeartHandshake} href="/booking" />
-          <ServiceCard title="Meaningful Conversations" description="A chance to explore an everyday topic through a positive, considerate conversation. It is not dating, counselling, or a promise to resolve a concern." icon={Users} href="/booking" />
-        </div>
-        <section className="mt-10 rounded-2xl border border-brand-line bg-white p-6">
-          <h2 className="font-display text-2xl font-extrabold text-brand-navy">
-            What happens when you request a conversation?
-          </h2>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-brand-muted">
-            Send your preferred date, time, conversation type, and voice or text
-            preference. A request is not a confirmed booking; Onkar will follow
-            up to confirm availability and any session details. No fixed duration
-            or fee is stated here, so confirm those details before agreeing to a
-            session.
-          </p>
-          <a href="/booking" className="mt-4 inline-block font-semibold text-brand-blue underline">
-            Request a one-to-one friendly conversation
-          </a>
+
+        <section className="border-y border-outline-variant bg-surface-container-low py-section-lg">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-stretch gap-gutter-lg px-gutter-lg md:grid-cols-2 md:px-page-margin">
+            {services.map(
+              ({
+                title,
+                description,
+                maySuit,
+                expectation,
+                notIncluded,
+                icon: Icon,
+                iconClass,
+              }) => (
+                <article
+                  key={title}
+                  className="flex h-full flex-col justify-between gap-gutter-lg rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-xl transition-colors duration-state-change ease-state-change hover:border-primary"
+                >
+                  <div className="flex flex-col gap-gutter-lg">
+                    <header className="flex items-start justify-between gap-gutter-md">
+                      <div className="flex flex-col gap-gutter-xs">
+                        <h2 className="font-headline text-headline-md text-on-surface">
+                          {title}
+                        </h2>
+                        <p className="font-body text-body-md text-on-surface-variant">
+                          {description}
+                        </p>
+                      </div>
+                      <Icon
+                        aria-hidden="true"
+                        size={26}
+                        className={`shrink-0 ${iconClass}`}
+                      />
+                    </header>
+                    <div className="grid grid-cols-1 gap-gutter-md border-t border-outline-variant pt-gutter-md sm:grid-cols-3">
+                      <div className="flex flex-col gap-gutter-xs">
+                        <span className="font-label text-label-sm uppercase tracking-wider text-primary">
+                          May suit
+                        </span>
+                        <p className="font-body text-body-sm text-on-surface-variant">
+                          {maySuit}
+                        </p>
+                      </div>
+                      <div className="flex flex-col gap-gutter-xs">
+                        <span className="font-label text-label-sm uppercase tracking-wider text-primary">
+                          What to expect
+                        </span>
+                        <p className="font-body text-body-sm text-pretty text-on-surface-variant">
+                          {expectation}
+                        </p>
+                      </div>
+                      <div className="flex flex-col gap-gutter-xs">
+                        <span className="font-label text-label-sm uppercase tracking-wider text-secondary">
+                          Not included
+                        </span>
+                        <p className="font-body text-body-sm text-on-surface-variant">
+                          {notIncluded}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <footer>
+                    <Link
+                      href="/booking"
+                      className="inline-flex items-center justify-center gap-gutter-sm rounded-md bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-container"
+                    >
+                      Request a Conversation
+                      <ArrowRight aria-hidden="true" size={18} />
+                    </Link>
+                  </footer>
+                </article>
+              ),
+            )}
+          </div>
         </section>
-        <div className="mt-10"><SafetyNotice /></div>
+
+        <DesignCTA
+          title="Let's find what feels right for you."
+          description="Choose a service and send a conversation request. Availability and details are confirmed separately."
+          href="/booking"
+          label="Request a Conversation"
+        />
       </main>
       <Footer />
     </>

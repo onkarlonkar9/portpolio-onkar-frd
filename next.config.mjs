@@ -1,8 +1,16 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  turbopack: {
+    root: process.cwd(),
+  },
   async redirects() {
     return [
+      {
+        source: "/stitch_webpage_redesign_project/:path*",
+        destination: "/",
+        permanent: false,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.coreopsinsights.space" }],
@@ -13,6 +21,31 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "DENY",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
+        ],
+      },
       {
         source: "/styles/site.css",
         headers: [
@@ -32,52 +65,6 @@ const nextConfig = {
         ],
       },
     ];
-  },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: "/",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_homepage/code.html",
-        },
-        {
-          source: "/about",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_about/code.html",
-        },
-        {
-          source: "/services",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_services/code.html",
-        },
-        {
-          source: "/approach",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_my_approach/code.html",
-        },
-        {
-          source: "/booking",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_booking/code.html",
-        },
-        {
-          source: "/contact",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_contact/code.html",
-        },
-        {
-          source: "/safety",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_safety_disclaimer/code.html",
-        },
-        {
-          source: "/privacy",
-          destination:
-            "/stitch_webpage_redesign_project/onkar_lonkar_privacy_policy/code.html",
-        },
-      ],
-    };
   },
 };
 export default nextConfig;

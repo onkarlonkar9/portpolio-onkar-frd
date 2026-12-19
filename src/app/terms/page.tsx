@@ -1,85 +1,187 @@
+import Link from "next/link";
+import { Info, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { PageHero } from "@/components/portfolio/DesignComponents";
 import { Footer } from "@/components/portfolio/Footer";
 import { ResponsiveHeader } from "@/components/portfolio/ResponsiveHeader";
-import { SectionHeading } from "@/components/portfolio/SectionHeading";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = {
   ...createPageMetadata({
-    title: "Terms and Conditions Draft | Onkar Lonkar",
+    title: "Terms and Conditions Draft for Legal Review | Onkar Lonkar",
     description:
-      "Draft service terms covering non-clinical scope and booking requests. Fees, cancellations, eligibility, and jurisdiction need owner confirmation.",
+      "Draft service terms based on the current non-clinical listening service and request workflow.",
     path: "/terms",
   }),
   robots: { index: false, follow: true },
 };
 
-const draftSections = [
+const termsSections = [
   {
     heading: "Service scope",
-    body: "Onkar Lonkar offers friendly, non-clinical conversation and active listening for everyday thoughts and experiences. The service is not therapy, counselling, diagnosis, medical treatment, or crisis intervention.",
+    body:
+      "Onkar Lonkar offers friendly, non-clinical conversation and active listening for everyday thoughts and experiences. The service is not therapy, counselling, diagnosis, medical treatment, or crisis intervention.",
   },
   {
     heading: "Conversation requests",
-    body: "The booking form collects a preferred date, time, conversation type, and voice or text preference. Sending the form is a request only; a session is not confirmed until Onkar confirms availability and the details directly.",
+    body:
+      "The booking form collects a preferred date, time, conversation type, voice or text preference, and an optional scheduling note. Sending the form is a request only. A session is not confirmed until Onkar confirms availability and the details directly.",
   },
   {
     heading: "Format and participation",
-    body: "The visitor chooses what to share and may ask to pause, change the subject, or end a conversation. The exact format and any session details must be agreed before confirmation.",
+    body:
+      "The visitor chooses what to share and may ask to pause, change the subject, or end a conversation. The exact format and any session details must be agreed before confirmation.",
   },
   {
     heading: "Fees, duration, and payment",
-    body: "[OWNER TO CONFIRM] The site does not state a fee, session duration, or payment method. Add the actual terms, or clearly state that no fee applies, before publishing final terms.",
+    body:
+      "The website does not currently state a fee, fixed session duration, or payment method and does not collect payment through the site. Any fee, duration, payment method, or other commercial term must be confirmed directly before a session is agreed.",
   },
   {
     heading: "Cancellation and rescheduling",
-    body: "The current booking page asks visitors to contact Onkar as early as possible if a confirmed time needs to change. Any cutoff, refund, or other cancellation terms must be confirmed by the owner before publication.",
+    body:
+      "No cancellation, refund, late-arrival, or rescheduling policy is published on the website. A visitor who needs to change a confirmed time should contact Onkar as early as possible.",
   },
   {
     heading: "Privacy and information",
-    body: "When email delivery is configured, form details are sent by email so Onkar can respond. If delivery is unavailable, the form returns an error. The Privacy Policy is still a draft; review it and avoid including sensitive or emergency information. Confirm final data-handling practices before accepting form submissions under a final policy.",
+    body:
+      "When email delivery is configured, form details are sent by email so Onkar can respond. If delivery is unavailable, the form returns an error. Review the Privacy Policy and avoid including sensitive or emergency information.",
   },
   {
     heading: "Urgent or clinical needs",
-    body: "This service is not monitored for emergencies and cannot provide clinical care. For immediate danger in India, call 112 or go to the nearest hospital. Tele-MANAS provides mental-health support at 14416.",
+    body:
+      "This service is not monitored for emergencies and cannot provide clinical care. For immediate danger in India, call 112 or go to the nearest hospital. Tele-MANAS provides mental-health support at 14416.",
   },
   {
     heading: "Eligibility, location, and legal review",
-    body: "[OWNER TO CONFIRM] Age requirements, service locations, applicable legal terms, and any additional conditions have not been supplied. Complete these details and obtain appropriate review before treating this page as a binding agreement.",
+    body:
+      "The website does not publish age requirements, geographic eligibility, governing law, dispute procedure, or additional legal conditions. Those matters must be confirmed before this page is relied upon as a complete agreement.",
   },
-];
+  {
+    heading: "Availability and changes",
+    body:
+      "Availability is not guaranteed by a form submission. The website and these terms may be updated when the service, providers, or operating details change.",
+  },
+] as const;
 
 export default function TermsPage() {
   return (
     <>
       <ResponsiveHeader />
-      <main className="mx-auto max-w-[900px] px-5 py-14">
-        <SectionHeading
-          as="h1"
-          eyebrow="Service terms"
+      <main className="flex-1">
+        <PageHero
+          eyebrow="Service Terms"
           title="Terms and Conditions"
-          description="Draft for owner review. This page is not final legal advice or a complete agreement."
+          description="Draft wording based on the current service. This page requires owner and legal review before it is treated as a complete agreement."
         />
-        <div className="mt-8 rounded-xl border border-[#E9C77A] bg-[#FFF5DF] p-4 text-sm text-[#685B40]">
-          Do not publish these draft terms as final until the owner completes
-          each marked section and verifies the service and legal details.
-        </div>
-        <article className="mt-8 space-y-7 text-sm leading-7 text-brand-muted">
-          {draftSections.map((section, index) => (
-            <section key={section.heading}>
-              <h2 className="font-display text-xl font-extrabold text-brand-navy">
-                {index + 1}. {section.heading}
-              </h2>
-              <p className="mt-2">{section.body}</p>
-            </section>
-          ))}
-        </article>
-        <p className="mt-8 text-sm text-brand-muted">
-          For questions before requesting a conversation, use the{" "}
-          <a className="font-semibold text-brand-blue underline" href="/contact">
-            contact page
-          </a>
-          .
-        </p>
+
+        <section className="border-y border-outline-variant bg-surface-container-low py-section-lg">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-gutter-xl px-gutter-lg lg:grid-cols-12 md:px-page-margin">
+            <aside className="flex flex-col gap-gutter-lg lg:col-span-4">
+              <div className="flex flex-col gap-gutter-md rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+                <h2 className="font-title text-title-lg text-on-surface">
+                  Table of Contents
+                </h2>
+                <nav aria-label="Terms sections" className="flex flex-col gap-gutter-sm">
+                  {termsSections.map((section, index) => (
+                    <a
+                      key={section.heading}
+                      href={`#terms-${index + 1}`}
+                      className="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-variant hover:text-primary"
+                    >
+                      <span className="font-label tabular-nums text-primary">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {section.heading}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+
+              <div className="flex flex-col items-center gap-gutter-sm rounded-md border border-outline-variant bg-surface-container p-gutter-xl text-center">
+                <ShieldCheck
+                  aria-hidden="true"
+                  size={28}
+                  className="text-primary"
+                />
+                <h3 className="font-title text-title-md text-on-surface">
+                  Draft Terms
+                </h3>
+                <p className="font-body text-body-sm text-pretty text-on-surface-variant">
+                  Fees, duration, cancellation, eligibility, location, governing
+                  law, and dispute procedures require confirmation.
+                </p>
+              </div>
+            </aside>
+
+            <div className="flex flex-col gap-gutter-md lg:col-span-8">
+              {termsSections.map((section, index) => (
+                <article
+                  key={section.heading}
+                  id={`terms-${index + 1}`}
+                  className="flex flex-col gap-gutter-sm rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-lg"
+                >
+                  <div className="flex items-center gap-gutter-sm">
+                    <span className="font-label text-label-sm tabular-nums text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="font-title text-title-lg text-on-surface">
+                      {section.heading}
+                    </h2>
+                  </div>
+                  <p className="font-body text-body-md text-pretty text-on-surface-variant">
+                    {section.body}
+                  </p>
+                </article>
+              ))}
+
+              <article className="flex flex-col gap-gutter-md rounded-md border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+                <div className="flex items-center gap-gutter-sm">
+                  <span className="font-label text-label-sm tabular-nums text-primary">
+                    10
+                  </span>
+                  <h2 className="font-title text-title-lg text-on-surface">
+                    Questions Before a Request
+                  </h2>
+                </div>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  Use the contact page for questions about the service, the
+                  booking process, or these draft terms.
+                </p>
+                <div className="flex flex-wrap items-center gap-gutter-lg rounded-md border border-outline-variant bg-surface-container-low p-gutter-md">
+                  <a
+                    href="mailto:onkarlonkar099@gmail.com"
+                    className="inline-flex items-center gap-gutter-sm font-body text-body-sm text-primary hover:underline"
+                  >
+                    <Mail aria-hidden="true" size={18} />
+                    onkarlonkar099@gmail.com
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-gutter-sm font-body text-body-sm text-primary hover:underline"
+                  >
+                    <MessageCircle aria-hidden="true" size={18} />
+                    Contact form
+                  </Link>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1200px] px-gutter-lg py-section-sm md:px-page-margin">
+          <div className="flex items-start gap-gutter-md rounded-md border border-outline-variant bg-surface-container p-gutter-lg">
+            <Info
+              aria-hidden="true"
+              size={20}
+              className="mt-0.5 shrink-0 text-primary"
+            />
+            <p className="font-body text-body-sm text-on-surface-variant">
+              These terms remain a draft until the owner confirms the service,
+              commercial details, eligibility, location, governing law, and
+              dispute procedures.
+            </p>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

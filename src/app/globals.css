@@ -2,14 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 :root {
-  --color-navy:#142B45; --color-blue:#4779A8; --color-cream:#F8F7F3;
-  --color-pale:#EAF1F7; --color-ink:#202B38; --color-muted:#718096;
-  --color-line:#E4E8ED; --font-inter:Inter,Arial,sans-serif; --font-manrope:Manrope,Arial,sans-serif;
+  --color-navy:#142B45; --color-blue:#3F709F; --color-cream:#F8F7F3;
+  --color-pale:#EAF1F7; --color-ink:#202B38; --color-muted:#5F6F85;
+  --color-line:#E4E8ED; --font-instrument-sans:"Instrument Sans",Arial,sans-serif;
+  --font-instrument-serif:"Instrument Serif",Georgia,serif;
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:6rem; }
-body { margin:0; background:var(--color-cream); color:var(--color-ink); font-family:var(--font-inter); }
+body { margin:0; background:#FBF9F5; color:#1B1C1A; font-family:var(--font-instrument-sans); }
 button,input,textarea,select { font:inherit; }
 a { color:inherit; text-underline-offset:3px; }
-:focus-visible { outline:3px solid #D99A2B; outline-offset:3px; }
-::selection { background:#DCE8F1; color:var(--color-navy); }
+:focus-visible { outline:3px solid #134231; outline-offset:3px; }
+::selection { background:#DCE5DE; color:#134231; }
