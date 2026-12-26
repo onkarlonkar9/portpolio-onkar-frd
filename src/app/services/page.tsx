@@ -70,7 +70,7 @@ export default function ServicesPage() {
         <PageHero
           eyebrow="Our Services"
           title="A space for honest conversations."
-          description="Thoughtful, non-judgmental support for everyday life. Choose the service that feels right for you."
+          description="Thoughtful, non-judgmental conversations for everyday life. Your first conversation is free; subsequent conversations are paid, with details agreed before confirmation. Available in India only."
           imageSrc="/images/services-active-listening.webp"
           imageAlt="Calm editorial illustration of someone listening peacefully by a sunlit window"
           imageWidth={1200}
@@ -79,6 +79,14 @@ export default function ServicesPage() {
           preload
         />
 
+        <section className="mx-auto max-w-[1200px] px-gutter-lg py-section-sm md:px-page-margin">
+          <div className="rounded-md border border-outline-variant bg-surface-container-low p-gutter-lg">
+            <h2 className="font-title text-title-lg text-on-surface">Simple, transparent session details</h2>
+            <p className="mt-2 font-body text-body-md text-on-surface-variant">
+              Your first conversation is free. Subsequent conversations are paid, and the fee is shared and agreed before confirmation. There is no fixed session duration: you and Onkar agree on a suitable duration before each conversation. Requests are manually reviewed, and the service is currently available in India only.
+            </p>
+          </div>
+        </section>
         <section className="border-y border-outline-variant bg-surface-container-low py-section-lg">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-stretch gap-gutter-lg px-gutter-lg md:grid-cols-2 md:px-page-margin">
             {services.map(

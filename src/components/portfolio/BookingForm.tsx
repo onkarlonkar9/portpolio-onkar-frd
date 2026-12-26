@@ -123,6 +123,17 @@ export function BookingForm({ onSubmit }: Props = {}) {
 
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
+      <div className="rounded-md border border-outline-variant bg-surface-container-low p-gutter-md">
+        <p className="font-label text-label-lg text-on-surface">
+          Service availability and session details
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 font-body text-body-sm text-on-surface-variant">
+          <li>This service is currently available to people in India only.</li>
+          <li>Your first conversation is free. Subsequent conversations are paid; the fee will be shared and agreed before confirmation.</li>
+          <li>Session duration is flexible and will be mutually agreed before the conversation.</li>
+          <li>All requests are reviewed manually. Submitting this form does not confirm a booking.</li>
+        </ul>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="font-label text-label-lg text-on-surface">
           Preferred name

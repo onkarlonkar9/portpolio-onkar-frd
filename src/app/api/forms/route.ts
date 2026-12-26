@@ -175,9 +175,14 @@ export async function POST(request: Request) {
           `Preferred date: ${submission.preferredDate}`,
           `Preferred time: ${submission.preferredTime} IST`,
           `Format: ${submission.modePreference === "voice" ? "Voice" : "Text"}`,
+          "Service availability: India only (as stated on the website).",
+          "Pricing: First conversation free; subsequent conversations are paid, with the fee to be agreed before confirmation.",
+          "Duration: Flexible; to be mutually agreed before confirmation.",
           `Privacy and service-boundaries consent: ${submission.consent ? "Yes" : "No"}`,
           "",
-          "Optional message:",
+          "Reminder: This is a request only, not a confirmed booking. Please manually confirm availability, fee (if applicable), and duration with the requester.",
+          "",
+          "Optional message",
           submission.message || "(none)",
         ].join("\n");
 
@@ -256,6 +261,6 @@ export async function POST(request: Request) {
     message:
       submission.type === "contact"
         ? "Your message has been sent to Onkar."
-        : "Your conversation request has been sent. This is not a confirmed booking; Onkar will follow up to confirm availability.",
+        : "Your conversation request has been sent. This is not a confirmed booking; Onkar will follow up to confirm availability, duration, and any applicable fee.",
   });
 }
