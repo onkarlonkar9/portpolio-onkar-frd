@@ -23,10 +23,20 @@ const bookingSubmission = z.object({
     return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
   }),
   preferredTime: z.enum(["10:00", "14:00", "18:00", "20:30"]),
-  modePreference: z.enum(["voice", "text"]),
+  modePreference: z.enum(["voice", "text", "in-person"]),
+  languagePreference: z.enum(["English", "Hindi", "Marathi", "Hinglish"]),
+  inPersonArea: z.enum(["Baramati", "Pune"]).optional(),
+  ageConfirmed: z.literal(true),
   message: z.string().trim().max(2000),
   consent: z.literal(true),
   website: honeypot,
+}).superRefine((value, context) => {
+  if (value.modePreference === "in-person" && !value.inPersonArea) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["inPersonArea"], message: "Choose an in-person area." });
+  }
+  if (value.modePreference !== "in-person" && value.inPersonArea) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["inPersonArea"], message: "An in-person area is only valid for in-person requests." });
+  }
 });
 
 const submissionSchema = z.discriminatedUnion("type", [
@@ -174,8 +184,11 @@ export async function POST(request: Request) {
           `Conversation type: ${conversationTypes[submission.conversationType]}`,
           `Preferred date: ${submission.preferredDate}`,
           `Preferred time: ${submission.preferredTime} IST`,
-          `Format: ${submission.modePreference === "voice" ? "Voice" : "Text"}`,
-          "Service availability: India only (as stated on the website).",
+          `Format: ${submission.modePreference === "voice" ? "Voice" : submission.modePreference === "text" ? "Text" : "In person"}`,
+          `Preferred language: ${submission.languagePreference}`,
+          `In-person area: ${submission.inPersonArea ?? "Not applicable"}`,
+          `Age 18+ confirmed: ${submission.ageConfirmed ? "Yes" : "No"}`,
+          "Online service availability: India only. In-person requests: Baramati and Pune, subject to manual availability and a suitable agreed venue.",
           "Pricing: First conversation free; subsequent conversations are paid, with the fee to be agreed before confirmation.",
           "Duration: Flexible; to be mutually agreed before confirmation.",
           `Privacy and service-boundaries consent: ${submission.consent ? "Yes" : "No"}`,

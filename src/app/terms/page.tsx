@@ -24,7 +24,7 @@ const termsSections = [
   {
     heading: "Conversation requests",
     body:
-      "The booking form collects a preferred date, time, conversation type, voice or text preference, and an optional scheduling note. Sending the form is a request only. A session is not confirmed until Onkar confirms availability and the details directly.",
+      "The booking form collects a preferred date, time, conversation type, preferred language, format, and an optional scheduling note. It is available to adults aged 18 and above. Online requests are available in India; in-person requests are limited to Baramati and Pune, subject to availability and a suitable mutually agreed venue. Sending the form is a request only. A session is not confirmed until Onkar confirms availability and the details directly.",
   },
   {
     heading: "Format and participation",
@@ -54,7 +54,7 @@ const termsSections = [
   {
     heading: "Eligibility, location, and legal review",
     body:
-      "The service is currently available to people in India only. The website does not publish age requirements, governing law, dispute procedure, or additional legal conditions. Those matters must be confirmed and reviewed before this page is relied upon as a complete agreement.",
+      "The service is for adults aged 18 and above. Online requests are available in India. In-person requests are currently limited to Baramati and Pune and remain subject to manual availability and a suitable agreed venue. Governing law, dispute procedure, and additional legal conditions require owner confirmation and legal review before this page is relied upon as a complete agreement.",
   },
   {
     heading: "Availability and changes",
