@@ -6,6 +6,7 @@ const links = [
   ["About", "/about"],
   ["Services", "/services"],
   ["How It Works", "/how-it-works"],
+  ["Someone to Talk Online", "/someone-to-talk-to-online"],
   ["Pricing", "/pricing"],
   ["In-Person", "/in-person"],
   ["My Approach", "/approach"],
