@@ -21,9 +21,9 @@ import { ResponsiveHeader } from "@/components/portfolio/ResponsiveHeader";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Onkar Lonkar | Friendly Listener for Online Conversations",
+  title: "Friendly Listener Online in India | Non-Clinical Conversations",
   description:
-    "Meet Onkar Lonkar, a Friendly Listener offering one-to-one online conversations and non-clinical active listening for everyday thoughts and experiences.",
+    "Looking for a friendly listener online in India? Request a one-to-one voice or text conversation in English, Hindi, Marathi or Hinglish. Enjoy thoughtful, non-clinical listening without judgment.",
   path: "/",
 });
 
@@ -109,11 +109,11 @@ export default function HomePage() {
               </span>
             </div>
             <h1 className="font-display text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
-              Sometimes, being heard makes all the difference.
+              A friendly listener for thoughtful online conversations.
             </h1>
             <p className="max-w-prose font-body text-body-lg text-pretty text-on-surface-variant">
-              Friendly conversations, active listening, and genuine support for
-              life&apos;s everyday moments.
+              Non-clinical, one-to-one voice and text conversations across India,
+              with thoughtful listening for life&apos;s everyday moments.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
               <PrimaryLink href="/booking">Book a Conversation</PrimaryLink>
