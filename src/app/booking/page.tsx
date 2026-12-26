@@ -28,7 +28,7 @@ export default function BookingPage() {
         <PageHero
           eyebrow="Book a Conversation"
           title="Let's have a conversation."
-          description="Take a moment for yourself. Share what's on your mind, and let's talk — no judgment, just understanding."
+          description="Request a thoughtful, non-judgmental conversation. This service is currently available in India; every request is reviewed and confirmed manually."
         />
 
         <section
@@ -45,11 +45,10 @@ export default function BookingPage() {
                 />
                 <div className="flex flex-col gap-gutter-xs">
                   <h2 className="font-headline text-headline-md text-on-surface">
-                    Book Your Conversation
+                    Request Your Conversation
                   </h2>
                   <p className="font-body text-body-sm text-on-surface-variant">
-                    Send a request for a friendly conversation. Onkar confirms
-                    availability separately.
+                    Your first conversation is free. Later conversations are paid, with the fee agreed before confirmation. Duration is flexible and agreed with you in advance.
                   </p>
                 </div>
               </div>
@@ -79,8 +78,7 @@ export default function BookingPage() {
                     Availability Information
                   </h3>
                   <p className="font-body text-body-sm text-pretty text-on-surface-variant">
-                    The form collects your preferred date and time; it does not
-                    show live availability. Onkar confirms a time separately.
+                    The service is currently available in India only. The form collects your preferred date and time but does not show live availability. Onkar will manually confirm the time, flexible duration, and any applicable fee.
                   </p>
                 </div>
               </div>
