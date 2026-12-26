@@ -8,6 +8,7 @@ const publicPaths = [
   "/services",
   "/approach",
   "/how-it-works",
+  "/someone-to-talk-to-online",
   "/pricing",
   "/in-person",
   "/booking",
