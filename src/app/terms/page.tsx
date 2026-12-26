@@ -34,7 +34,7 @@ const termsSections = [
   {
     heading: "Fees, duration, and payment",
     body:
-      "The website does not currently state a fee, fixed session duration, or payment method and does not collect payment through the site. Any fee, duration, payment method, or other commercial term must be confirmed directly before a session is agreed.",
+      "The first conversation is free. Subsequent conversations are paid. The applicable fee will be shared with the visitor and must be agreed before a later conversation is confirmed. Session duration is flexible rather than fixed and will be mutually agreed before each conversation. The website does not collect payment. Any payment method and timing must be agreed directly before a paid session.",
   },
   {
     heading: "Cancellation and rescheduling",
@@ -54,7 +54,7 @@ const termsSections = [
   {
     heading: "Eligibility, location, and legal review",
     body:
-      "The website does not publish age requirements, geographic eligibility, governing law, dispute procedure, or additional legal conditions. Those matters must be confirmed before this page is relied upon as a complete agreement.",
+      "The service is currently available to people in India only. The website does not publish age requirements, governing law, dispute procedure, or additional legal conditions. Those matters must be confirmed and reviewed before this page is relied upon as a complete agreement.",
   },
   {
     heading: "Availability and changes",
@@ -107,8 +107,7 @@ export default function TermsPage() {
                   Draft Terms
                 </h3>
                 <p className="font-body text-body-sm text-pretty text-on-surface-variant">
-                  Fees, duration, cancellation, eligibility, location, governing
-                  law, and dispute procedures require confirmation.
+                  Cancellation, age eligibility, governing law, and dispute procedures require confirmation and legal review.
                 </p>
               </div>
             </aside>
@@ -176,9 +175,7 @@ export default function TermsPage() {
               className="mt-0.5 shrink-0 text-primary"
             />
             <p className="font-body text-body-sm text-on-surface-variant">
-              These terms remain a draft until the owner confirms the service,
-              commercial details, eligibility, location, governing law, and
-              dispute procedures.
+              These terms remain a draft until the owner confirms cancellation rules, age eligibility, governing law, dispute procedures, and obtains appropriate legal review.
             </p>
           </div>
         </section>
